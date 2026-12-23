@@ -1,0 +1,115 @@
+* {box-sizing:border-box}
+:root {--ink:#183932;--dark:#123e36;--mint:#cee699;--sub:#506960;--line:#d7ded6;--white:#fffefa;--orange:#9f4017}
+body {margin:0;color:var(--ink);background:#f4f5ef;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.shell {max-width:1050px;width:92%;margin:auto}
+header {background:var(--white);border-bottom:1px solid var(--line)}
+header .shell,.history-top,.brand,.rule,.row,.event-head,.sources {display:flex;align-items:center}
+header .shell,.history-top,.row,.event-head {justify-content:space-between;gap:10px}
+header .shell {height:70px}
+.brand {font-size:21px;letter-spacing:-.8px;font-weight:750;gap:10px}
+button,input,select {font:inherit;color:inherit;border:1px solid #bccbc0;border-radius:8px;background:var(--white);padding:9px 12px;min-width:0;min-height:44px}
+button,select,summary {cursor:pointer}
+button {font-size:14px;font-weight:bold}
+button:hover {background:#e5f1da}
+:focus-visible {outline:3px solid #237a9c;outline-offset:3px}
+a {color:var(--dark);text-underline-offset:3px}
+a:hover {text-decoration-thickness:2px}
+.intro {margin:36px 0 24px}
+.eyebrow,.small {font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase}
+.eyebrow {color:#466950}
+h1,h2 {font-family:Georgia,serif;font-weight:normal;margin:0;letter-spacing:-.04em;line-height:1.12}
+h1 {font-size:clamp(35px,5vw,56px);margin:8px 0 12px}
+h2 {font-size:31px}
+p {color:var(--sub);margin:6px 0 0}
+form,.comparison,.history {background:var(--white);border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 3px 8px #142d2410}
+.pickers {display:grid;grid-template-columns:1fr 1fr .6fr;gap:18px;padding:20px 24px 16px}
+label {min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:650}
+label select,label input {font-size:16px;font-weight:normal;width:100%}
+#selection {padding:0 24px 12px;color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.rule {border-top:1px solid var(--line);padding:14px 24px;gap:12px;flex-wrap:wrap;font-size:15px}
+.rule input {width:164px}
+.rule input,.rule select {font-size:16px}
+#unit,.hint,#count,.event-meta,footer {font-size:14px;color:var(--sub)}
+.hint {margin-left:auto}
+.comparison,.history,#error {margin-top:20px}
+.sides {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sides>div {padding:26px 30px 22px;min-width:0;overflow-wrap:anywhere}
+#before {background:var(--dark);color:white;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:13px 13px}
+#before .small {color:var(--mint)}
+#before .info {color:#d2e7df}
+.amount {font-family:Georgia,serif;font-size:clamp(44px,6vw,68px);letter-spacing:-.04em;line-height:1.12;margin:16px 0 10px}
+.amount.long {font-size:clamp(22px,3.2vw,38px)}
+.info {font-size:14px;color:var(--sub)}
+.badge {font:700 12px/1.4 Arial,sans-serif;padding:5px 10px;border-radius:99px;background:#e7eae5;color:#465e54;white-space:nowrap}
+.pass {background:#d4efaa;color:#1e4624}
+.fail {background:#ffe0cc;color:#86320b}
+#finding,#error {padding:16px 26px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:#e7ede4;font-size:15px}
+#finding.warn,#error {background:#ffedda;color:#733110}
+#status {font-size:17px}
+.history {padding:24px 28px}
+.history p {font-size:15px}
+ol {list-style:none;margin:22px 0 0;padding:0 0 0 9px}
+li {position:relative;padding:0 0 22px 24px;border-left:2px solid var(--line)}
+li:last-child {padding-bottom:0;border-color:transparent}
+li:before {content:"";position:absolute;top:6px;left:-7px;width:8px;height:8px;border:2px solid #798e7f;border-radius:50%;background:var(--white)}
+li.in:before {background:var(--dark);border-color:var(--dark)}
+li.boundary {color:var(--orange);font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:12px;padding-block:3px 20px}
+li.boundary:before {background:#ea8e56;border-color:#ea8e56;border-radius:0;transform:rotate(45deg)}
+li.boundary span {display:flex;align-items:center;gap:12px}
+li.boundary span:after {content:"";flex-grow:1;border-top:1px dashed #d19166}
+.event-head {align-items:start;flex-wrap:wrap}
+.event-head strong {font-size:18px}
+.event-head b {margin-right:8px}
+.event-meta {margin-top:3px}
+.sources {gap:14px;margin-top:7px;flex-wrap:wrap;justify-content:space-between}
+.sources a {font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.sources button {font-size:13px;padding:8px 12px;border:1px solid var(--line)}
+.sources div,.event-head div {min-width:0;overflow-wrap:anywhere}
+.sources div {display:grid;gap:4px}
+#context {padding:24px 8px 0}
+#split {max-width:790px}
+#split h2 {font-size:25px}
+details {margin-top:18px;border-top:1px solid #c7d1c7;padding:16px 0;overflow-wrap:anywhere}
+summary {font-weight:700}
+details p {margin:10px 0}
+footer {padding:14px 8px 32px}
+[hidden] {display:none!important}
+@media(max-width:800px) {
+  .pickers {grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+  .pickers label:first-child {grid-column:1/-1}
+  #selection {padding-inline:16px}
+  .rule {padding:14px 16px;gap:8px}
+  .hint {margin-left:0}
+  .sides>div {padding:20px}
+  .row {flex-wrap:wrap}
+  .history {padding:20px}
+}
+@media(max-width:580px) {
+  .brand {font-size:18px;gap:7px}
+  .brand svg {width:28px}
+  header .shell {height:60px}
+  header button {font-size:13px;padding-inline:9px}
+  .intro {margin:22px 0 18px}
+  .eyebrow {font-size:11px}
+  .intro p,.history p {font-size:14px}
+  .pickers {grid-template-columns:minmax(0,1fr)}
+  .rule {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr)}
+  .rule strong,.rule .hint {grid-column:1/-1}
+  .rule select,.rule input {width:100%;padding-inline:7px}
+  #unit {grid-column:1;overflow-wrap:anywhere}
+  .rule .hint {grid-column:2;text-align:right;font-size:12px}
+  .sides>div {padding:16px 12px}
+  .row {flex-direction:column;align-items:start;gap:7px}
+  .small {font-size:10px;letter-spacing:1px}
+  .amount {font-size:clamp(32px,9.5vw,48px);margin:10px 0}
+  .amount.long {font-size:clamp(16px,4.4vw,22px)}
+  .info {font-size:13px}
+  #finding {padding:14px 16px;gap:2px}
+  .history {padding:18px 14px}
+  .history-top {align-items:baseline;flex-wrap:wrap;gap:4px}
+  h2 {font-size:27px}
+  li {padding-left:17px}
+  .sources {gap:8px}
+  .sources a {font-size:12px}
+  #context {padding-inline:3px}
+}

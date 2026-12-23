@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163c37">
+<title>Market Memory · SEC filing audit</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect width="36" height="36" rx="10" fill="#163c37"/><path d="M8 26V12L18 22L28 12V26M8 7L18 17L28 7" stroke="#ccf095" stroke-width="2.5" fill="none"/></svg> Market Memory</div>
+  <button id="reset">↺ Reset view</button>
+</div></header>
+<main class="shell">
+  <div class="intro"><div>
+    <span class="eyebrow" id="source">SEC filing audit</span>
+    <h1>What did the filing say?</h1>
+    <p>Compare a screen using earlier filings with one using the latest figure for the same period.</p>
+  </div></div>
+  <form id="audit" aria-label="Audit controls">
+    <div class="pickers">
+      <label>Issuer and fact<select id="metric"></select></label>
+      <label>Reporting period<select id="period"></select></label>
+      <label>Cutoff date<input id="cutoff" type="date" required></label>
+    </div>
+    <div id="selection"></div>
+    <div class="rule">
+      <strong>Pass if the value is</strong>
+      <select id="op" aria-label="Comparison">
+        <option value="gte">≥ At least</option><option value="gt">&gt; Above</option>
+        <option value="lte">≤ At most</option><option value="lt">&lt; Below</option>
+      </select>
+      <input id="threshold" type="text" inputmode="decimal" aria-label="Rule threshold" maxlength="128" required>
+      <span id="unit"></span>
+      <span class="hint">Cutoff day excluded</span>
+    </div>
+  </form>
+  <noscript>JavaScript is needed to update the comparison. Enable it and reload.</noscript>
+  <div id="error" role="alert" hidden></div>
+  <div id="result" hidden>
+    <section class="comparison" aria-label="Screen comparison" aria-live="polite">
+      <div class="sides"><div id="before"></div><div id="latest"></div></div>
+      <div id="finding"><b id="status"></b><span id="reason"></span></div>
+    </section>
+    <section class="history">
+      <div class="history-top"><h2>Filing timeline</h2><span id="count"></span></div>
+      <p>Choose an eligibility date to move the cutoff. Open an accession to inspect the source.</p>
+      <ol id="timeline"></ol>
+    </section>
+    <section id="context">
+      <div id="split" hidden><h2>What changed at Apple?</h2>
+      <p>Apple split its shares four for one in August 2020. It adjusted earlier per-share figures in its
+      <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm#:~:text=Common%20Stock%20Split" target="_blank" rel="noopener">2020 annual report ↗</a>.
+      The same profit was spread across more shares. A fixed dollar threshold ignores that change in basis. Try net income for the same period to see what stayed constant.</p></div>
+      <details><summary>Scope and data limits</summary>
+        <p id="key"></p><p id="scope"></p>
+        <p>Only matching SEC 10-K, 10-Q and amendment rows count. The date rule starts each filing on the following calendar day. It cannot establish exact publication time or what an investor knew. We never break same-day ties with an accession number.</p>
+        <p>A changed value can reflect an adjustment, revision, reclassification or tagging difference. An /A identifies an amendment. Neither alone establishes that an issuer restated its accounts. Inspect each filing before interpreting the result.</p>
+        <a id="api" target="_blank" rel="noopener">Inspect Company Concept JSON ↗</a>
+      </details>
+    </section>
+  </div>
+  <footer>Research and education only · No investment advice</footer>
+</main>
+</body>
+</html>

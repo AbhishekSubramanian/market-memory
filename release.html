@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133d37">
+<title>Market Memory · One year, two earnings figures</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143a33;--paper:#faf9f1;--mint:#d2ef99;--grey:#51665e;--gold:#ffc998;--line:#d1dbcb}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(92%,740px);margin:auto}
+header,footer,.pair,.label,.brand,.line,.receipt{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.9px;gap:9px}
+.eyebrow,.mini{font-size:12px;line-height:1.4;font-weight:730;letter-spacing:1.5px;text-transform:uppercase}
+.eyebrow{color:var(--grey)}
+h1,h2,p{margin:0}
+h1,h2,.figure,output{font:normal 1em/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+h1{font-size:clamp(39px,7.5vw,72px);margin:14px 0 18px}
+h1 em{color:#657b4d}
+h2{font-size:clamp(29px,5vw,40px);margin-bottom:14px}
+p{color:var(--grey);max-width:65ch}
+strong{color:var(--ink)}
+.intro{padding:35px 0 28px}
+.intro p{font-size:18px}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.demo{background:var(--ink);color:white;border-radius:24px;overflow:hidden;box-shadow:0 12px 24px #0e312312}
+.inner{padding:26px 28px 20px}
+.demo .mini{color:var(--mint)}
+button,select{cursor:pointer;min-height:44px;font:inherit;font-size:16px;color:inherit;border:1px solid #829e93;border-radius:9px;padding:7px 11px;background:#214b43;max-width:100%}
+:focus-visible{outline:3px solid #df8719;outline-offset:3px}
+button:hover,select:hover{border-color:var(--mint)}
+button{font-size:14px}
+.label{flex-wrap:wrap;margin:16px 0 10px}
+.label label{font-size:15px;color:#dce8dc}
+output{font-size:27px;color:var(--mint)}
+input{width:100%;display:block;min-height:36px;margin:0;accent-color:var(--mint);cursor:pointer}
+.pair{margin:14px 0 6px;align-items:stretch;gap:28px}
+.pair>div{flex:1;min-width:0}
+.pair .mini{color:#e6eee7;font-size:11px}
+.figure{font-size:clamp(40px,8vw,65px);margin:9px 0}
+.bar{height:9px;background:#ffffff20;border-radius:6px;overflow:hidden}
+.bar i{height:100%;display:block;background:var(--mint);border-radius:6px;transition:width .2s}
+#lateBar{background:var(--gold)}
+small{display:block;color:#c0d7cf;margin-top:9px;font-size:14px}
+.result{padding:16px 28px;background:var(--mint);color:var(--ink)}
+.result.flip{background:#ffddba;color:#6f320f}
+.result b{display:block;font-size:18px}
+.result span{font-size:15px}
+.guide{font-size:14px;margin:18px 0 0}
+section+section,.guide+section{margin-top:38px}
+.sub{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.sub .eyebrow{margin-bottom:10px}
+.ledger{display:grid;gap:0;margin:20px 0 14px}
+.entry{padding:15px 0;border-top:1px solid var(--line)}
+.line{font-size:17px;font-weight:700}
+.line b{font:normal 25px Georgia,serif}
+.receipt{font-size:14px;flex-wrap:wrap;gap:4px;color:var(--grey)}
+.receipt a{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+.split>div{padding:16px;background:#e9efe2;border-radius:12px}
+.split b{font:30px Georgia,serif;display:block;margin-bottom:4px}
+.split p{font-size:14px}
+details{margin-top:24px}
+summary{cursor:pointer;min-height:44px;font-weight:700}
+details p{font-size:15px;margin-bottom:12px}
+code{word-break:break-word}
+footer{padding:26px 0 42px;font-size:14px;flex-wrap:wrap}
+footer a{padding:12px 16px;border-radius:10px;color:white;background:var(--ink);text-decoration:none;font-weight:650}
+@media(max-width:520px){
+header{padding:15px 0}.brand{font-size:18px}.mini,.eyebrow{font-size:11px}
+.intro{padding:24px 2px 20px}.intro p{font-size:16px}
+.inner{padding:16px 15px 15px}.demo{border-radius:17px}
+.label{gap:4px;margin-top:12px}.label select{width:100%}.pair{gap:14px}
+.pair .mini{font-size:10px;letter-spacing:.9px}small{font-size:12px}
+.result{padding:13px 15px}.result span{font-size:14px}
+.split{gap:10px}.split>div{padding:13px}.split b{font-size:26px}
+.receipt{display:grid}.guide{font-size:13px}
+section+section,.guide+section{margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32"><rect width="36" height="36" rx="10" fill="#163c37"/><path d="M8 26V12L18 22L28 12V26M8 7L18 17L28 7" stroke="#ccf095" stroke-width="2.5" fill="none"/></svg>Market Memory</div>
+<span class="eyebrow">Day 02 / 30</span></header>
+<main>
+<div class="intro">
+<div class="eyebrow">A filing audit · Apple Inc. · FY 2019</div>
+<h1>One year of earnings.<br><em>Two different answers.</em></h1>
+<p>Would Apple have passed a $5 diluted earnings-per-share screen on January 1, 2020? A later annual report can give you the wrong answer for that date.</p>
+</div>
+<noscript>Enable JavaScript to replay the comparison. The numbers and filing evidence are also summarized below.</noscript>
+<section class="demo" aria-label="Interactive replay">
+<div class="inner">
+<div class="line"><span class="mini">Replay the screen</span><button type="button" id="reset">↺ Reset</button></div>
+<div class="label"><label for="when">Use only reports filed before</label>
+<select id="when">
+<option value="2019-10-31">Oct 31, 2019 · First filing</option>
+<option value="2020-01-01" selected>Jan 1, 2020 · Original</option>
+<option value="2020-10-30">Oct 30, 2020 · New filing</option>
+<option value="2020-10-31">Oct 31, 2020 · Next day</option>
+<option value="2021-10-30">Oct 30, 2021 · All three</option>
+</select></div>
+<div class="label"><label for="limit">Pass if diluted EPS is at least</label><output id="amount" for="limit">$5.00</output></div>
+<input type="range" min="0" max="1400" step="1" value="500" id="limit">
+<div class="pair">
+<div><div class="mini">Before cutoff</div><div class="figure" id="before">$11.89</div>
+<div class="bar" aria-hidden="true"><i id="earlyBar"></i></div><small id="earlyNote">Pass · 2019 filing</small></div>
+<div><div class="mini">Latest report</div><div class="figure" id="after">$2.97</div>
+<div class="bar" aria-hidden="true"><i id="lateBar"></i></div><small id="lateNote">Fail · 2021 filing</small></div>
+</div>
+</div>
+<div class="result flip" id="result" role="status"><b id="headline">The answer flips.</b><span id="detail">The original figure passes. The later figure fails.</span></div>
+</section>
+<p class="guide">Try October 30 and 31, 2020. A filing counts from the following calendar day. Move the slider below $2.97 to see both figures pass.</p>
+
+<section class="sub">
+<div class="eyebrow">01 / Follow the filings</div>
+<h2>Hold the reporting period still.</h2>
+<p>The annual period runs from September 30, 2018 through September 28, 2019. Each filing reports diluted EPS in dollars per share for those same 364 days. The dates below are when Apple filed the reports.</p>
+<div class="ledger" id="ledger"></div>
+<p>In August 2020 Apple split each share into four. Its <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm#:~:text=Common%20Stock%20Split" target="_blank" rel="noopener">2020 10-K explains the adjustment</a>. Dividing $11.89 by four gives about $2.97. The split changed the share count. <strong>All three reports still show $55.256 billion in net income for 2019.</strong></p>
+</section>
+
+<section class="sub">
+<div class="eyebrow">02 / Inspect the result</div>
+<h2>Where hindsight enters.</h2>
+<p>Replacing the original EPS with the latest figure brings the later share basis into a January 2020 screen. At a fixed $5 threshold, the first change in the replay occurs on <strong>October 31, 2020</strong>. A split-adjusted research series may be useful, but its threshold needs a consistent basis too.</p>
+<div class="split">
+<div><b>1 switch</b><p>At $5, the three annual EPS observations give pass, fail, fail.</p></div>
+<div><b>0 switches</b><p>At $50 billion, annual net income passes in each report.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">03 / Reproduce the audit</div>
+<h2>Check the evidence.</h2>
+<p>The Python engine replayed ten SEC observations across three filings, keeping the final quarter separate from the year. All 28 offline tests passed, including checks for amendments, conflicting values and dates with no earlier filing.</p>
+<details>
+<summary>Method, sources and limits</summary>
+<p>This interactive example uses a local copy of annual records from the SEC’s <a href="https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json">diluted EPS</a> and <a href="https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/NetIncomeLoss.json">net income</a> data. The local app supports other Company Concept snapshots.</p>
+<p>Market Memory groups each issuer, taxonomy, tag, unit, start and end date separately. For a cutoff, it chooses the last matching filing day strictly earlier than that date. If that day has conflicting values, it withholds the screen result.</p>
+<p>A filing date cannot establish intraday availability. This sample excludes press releases and other channels. A changed fact can reflect a revision, reclassification, tagging difference or split. It does not prove an accounting restatement.</p>
+<p>Run <code>python -m market_memory</code> from the project folder with Python 3.10 or newer. Use <code>python -m unittest discover -s tests -v</code> to rerun the offline checks.</p>
+</details>
+</section>
+</main>
+<footer><a href="https://github.com/AbhishekSubramanian/market-memory" target="_blank" rel="noopener">View the GitHub project ↗</a><span>For education only · No investment advice</span></footer>
+<script type="application/json" id="fixture">[{"cik":320193,"taxonomy":"us-gaap","tag":"EarningsPerShareDiluted","label":"Earnings Per Share, Diluted","entityName":"Apple Inc.","units":{"USD/shares":[{"start":"2018-09-30","end":"2019-09-28","val":11.89,"accn":"0000320193-19-000119","fy":2019,"fp":"FY","form":"10-K","filed":"2019-10-31"},{"start":"2018-09-30","end":"2019-09-28","val":2.97,"accn":"0000320193-20-000096","fy":2020,"fp":"FY","form":"10-K","filed":"2020-10-30"},{"start":"2018-09-30","end":"2019-09-28","val":2.97,"accn":"0000320193-21-000105","fy":2021,"fp":"FY","form":"10-K","filed":"2021-10-29","frame":"CY2019"},{"start":"2019-06-30","end":"2019-09-28","val":3.03,"accn":"0000320193-19-000119","fy":2019,"fp":"FY","form":"10-K","filed":"2019-10-31"},{"start":"2019-06-30","end":"2019-09-28","val":0.76,"accn":"0000320193-20-000096","fy":2020,"fp":"FY","form":"10-K","filed":"2020-10-30","frame":"CY2019Q3"}]}},{"cik":320193,"taxonomy":"us-gaap","tag":"NetIncomeLoss","label":"Net Income (Loss) Attributable to Parent","entityName":"Apple Inc.","units":{"USD":[{"start":"2018-09-30","end":"2019-09-28","val":55256000000,"accn":"0000320193-19-000119","fy":2019,"fp":"FY","form":"10-K","filed":"2019-10-31"},{"start":"2018-09-30","end":"2019-09-28","val":55256000000,"accn":"0000320193-20-000096","fy":2020,"fp":"FY","form":"10-K","filed":"2020-10-30"},{"start":"2018-09-30","end":"2019-09-28","val":55256000000,"accn":"0000320193-21-000105","fy":2021,"fp":"FY","form":"10-K","filed":"2021-10-29","frame":"CY2019"},{"start":"2019-06-30","end":"2019-09-28","val":13686000000,"accn":"0000320193-19-000119","fy":2019,"fp":"FY","form":"10-K","filed":"2019-10-31"},{"start":"2019-06-30","end":"2019-09-28","val":13686000000,"accn":"0000320193-20-000096","fy":2020,"fp":"FY","form":"10-K","filed":"2020-10-30","frame":"CY2019Q3"}]}}]</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fixture = JSON.parse(byId("fixture").textContent);
+const rows = fixture.find(d => d.tag === "EarningsPerShareDiluted").units["USD/shares"]
+  .filter(r => r.start === "2018-09-30" && r.end === "2019-09-28")
+  .sort((a,b) => a.filed.localeCompare(b.filed));
+const latest = rows[rows.length-1], limit = byId("limit"), when = byId("when");
+const cents = row => Math.round(row.val * 100);
+const price = n => "$" + (n / 100).toFixed(2);
+const stamp = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+for (const row of rows) {
+  const entry = document.createElement("div");
+  entry.className = "entry";
+  const line = document.createElement("div");
+  line.className = "line";
+  line.textContent = stamp(row.filed);
+  const value = document.createElement("b");
+  value.textContent = price(cents(row));
+  line.append(value);
+  const receipt = document.createElement("div");
+  receipt.className = "receipt";
+  const source = document.createElement("a");
+  source.href = "https://www.sec.gov/Archives/edgar/data/320193/" + row.accn.replaceAll("-","") + "/" + row.accn + "-index.html";
+  source.target = "_blank"; source.rel = "noopener";
+  source.textContent = row.form + " · " + row.accn + " ↗";
+  receipt.append(source, document.createElement("span"));
+  entry.append(line, receipt);
+  byId("ledger").append(entry);
+}
+function update(){
+  const visible = rows.filter(row => row.filed < when.value);
+  const early = visible[visible.length-1];
+  const passes = row => cents(row) >= Number(limit.value);
+  const note = row => (passes(row) ? "Pass" : "Fail") + " · " + row.filed.slice(0,4) + " filing";
+  byId("amount").textContent = price(limit.value);
+  limit.setAttribute("aria-valuetext", price(limit.value));
+  byId("earlyNote").textContent = early ? note(early) : "No eligible report";
+  byId("lateNote").textContent = note(latest);
+  byId("before").textContent = early ? price(cents(early)) : "—";
+  byId("after").textContent = price(cents(latest));
+  byId("earlyBar").style.width = (early ? 100 * cents(early) / 1400 : 0) + "%";
+  byId("lateBar").style.width = 100 * cents(latest) / 1400 + "%";
+  const flip = early && passes(early) !== passes(latest);
+  byId("result").classList.toggle("flip", Boolean(flip || !early));
+  let title, detail;
+  if (!early) {
+    title = "No earlier report.";
+    detail = "The first filing falls on the cutoff day. The historical result is unknown.";
+  } else if (flip) {
+    title = "The answer flips.";
+    detail = "The original figure passes. Using the later figure would exclude Apple from this screen.";
+  } else if (early === latest) {
+    title = "All three filings count.";
+    detail = "There is no later report in this sample.";
+  } else if (cents(early) === cents(latest)) {
+    title = "The two figures match.";
+    detail = "The cutoff already includes the split-adjusted figure.";
+  } else {
+    title = passes(early) ? "Both figures pass." : "Both figures fail.";
+    detail = "The reported values differ, but this threshold leaves the screen unchanged.";
+  }
+  byId("headline").textContent = title;
+  byId("detail").textContent = detail;
+  document.querySelectorAll(".receipt span").forEach((span,i) => {
+    span.textContent = (rows[i].filed < when.value ? "Included" : "Excluded") + " · " + (passes(rows[i]) ? "Pass" : "Fail");
+  });
+}
+when.onchange = limit.oninput = update;
+byId("reset").onclick = () => { when.value = "2020-01-01"; limit.value = 500; update(); };
+update();
+</script>
+</body>
+</html>
